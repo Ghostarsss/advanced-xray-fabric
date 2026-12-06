@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "xray",
+  "version": "26.3.0.6",
+  "name": "Advanced XRay (Fabric)",
+  "description": "An Advanced XRay mod for Fabric with all your block finding needs baked right in!",
+  "authors": [
+    "ErrorMikey"
+  ],
+  "contact": {
+    "homepage": "https://github.com/AdvancedXRay/xray-fabric",
+    "sources": "https://github.com/AdvancedXRay/xray-fabric"
+  },
+  "license": "GPL-3.0",
+  "icon": "assets/xray/logo-small.jpg",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "pro.mikey.xray.fabric.XRayFabric"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "xray.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "xray.fabric.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "fabric-api": "*",
+    "minecraft": ">=1.21.6"
+  },
+  "accessWidener": "xray.accesswidener",
+  "contributors": [
+    "Ghostarsss (26.3.0.5 HUD counts, 26.3.0.6 fixes)"
+  ]
+}
