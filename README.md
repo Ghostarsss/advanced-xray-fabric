@@ -1,5 +1,7 @@
 # Advanced XRay (Fabric) 26.3.0.6 — HUD 计数版
 
+[English version](README.en.md)
+
 基于 [AdvancedXRay/xray-fabric](https://github.com/AdvancedXRay/xray-fabric)（作者 ErrorMikey）的修改版，面向 Minecraft 26.3 / Java 25 / Fabric，纯客户端方块线框透视（无深度测试线框，非改材质）。
 
 > 许可证说明：上游仓库 `LICENSE` 为 GNU GPL v3.0，本仓库按 GPL-3.0 发布并附完整 `LICENSE`。原 jar 内 `fabric.mod.json` 曾写 `MIT`，与上游仓库许可证不一致；本仓库的 `fabric.mod.json` 已改回 `GPL-3.0`。原始版权归 ErrorMikey / AdvancedXRay 团队，本仓库的修改见下方「改动」。
