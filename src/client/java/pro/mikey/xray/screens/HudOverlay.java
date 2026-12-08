@@ -44,6 +44,8 @@ public class HudOverlay {
    private static long lastCountMs = 0L;
    private static List<Row> cachedRows = List.of();
    private static int cachedTotal = 0;
+   private static int cachedPlayerY = 0;
+   private static boolean hasPlayerY = false;
 
    private record Row(String label, int color, int count) {
    }
@@ -69,6 +71,7 @@ public class HudOverlay {
          // Legend panel (top-left). In normal mode it also backs the title.
          List<Row> rows = cachedRows;
          String totalText = rows.isEmpty() ? null : I18n.get("xray.hud.total", new Object[]{Integer.valueOf(cachedTotal)});
+         String yText = hasPlayerY ? I18n.get("xray.hud.current_y", new Object[]{Integer.valueOf(cachedPlayerY)}) : null;
          int legendTop = renderDebug ? 5 : y + rowHeight + 2;
          int maxRows = Math.max(0, (scaledHeight - legendTop - 8) / rowHeight);
          boolean overflow = rows.size() > maxRows && maxRows >= 1;
@@ -91,7 +94,10 @@ public class HudOverlay {
          if (totalText != null && !rows.isEmpty()) {
             panelWidth = Math.max(panelWidth, font.width(totalText));
          }
-         int legendRowsHeight = (shownRows + (moreText != null ? 1 : 0) + (totalText != null && !rows.isEmpty() ? 1 : 0)) * rowHeight;
+         if (yText != null) {
+            panelWidth = Math.max(panelWidth, font.width(yText));
+         }
+         int legendRowsHeight = ((yText != null ? 1 : 0) + shownRows + (moreText != null ? 1 : 0) + (totalText != null && !rows.isEmpty() ? 1 : 0)) * rowHeight;
          int panelHeight = (renderDebug ? 3 : y - panelY + rowHeight + 2) + legendRowsHeight + 2;
          if (panelWidth > 0 && legendRowsHeight > 0) {
             graphics.fill(panelX, panelY, panelX + panelWidth + 6, panelY + panelHeight, PANEL_BG);
@@ -102,8 +108,14 @@ public class HudOverlay {
          int width = font.width(I18n.get("xray.overlay", new Object[0]));
          graphics.text(font, I18n.get("xray.overlay", new Object[0]), x + (!renderDebug ? 10 : -width - 5), y - (!renderDebug ? 1 : 2), TITLE_COLOR);
 
-         // Legend rows: color swatch + "name: count" (0 when nothing found).
+         // Current player Y (feet block level), above the legend rows.
          int rowY = legendTop;
+         if (yText != null) {
+            graphics.text(font, yText, contentX, rowY, TEXT_COLOR, true);
+            rowY += rowHeight;
+         }
+
+         // Legend rows: color swatch + "name: count" (0 when nothing found).
          for (int i = 0; i < shownRows; i++) {
             Row row = rows.get(i);
             int swatchY = rowY + Math.max(0, (rowHeight - SWATCH_SIZE) / 2);
@@ -132,6 +144,13 @@ public class HudOverlay {
          return;
       }
       lastCountMs = now;
+
+      if (mc.player != null) {
+         cachedPlayerY = mc.player.blockPosition().getY();
+         hasPlayerY = true;
+      } else {
+         hasPlayerY = false;
+      }
 
       Level level = mc.level;
       if (level == null) {

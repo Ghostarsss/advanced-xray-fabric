@@ -51,5 +51,6 @@
   "xray.toggle.deactivated": "透视已关闭",
   "xray.hud.total": "总计: %s",
   "xray.hud.more": "还有 %s 项",
-  "xray.message.tag_edit_unsupported": "标签条目暂不支持在此编辑，请改 scan-store.json。"
+  "xray.message.tag_edit_unsupported": "标签条目暂不支持在此编辑，请改 scan-store.json。",
+  "xray.hud.current_y": "当前 Y: %s"
 }

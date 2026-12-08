@@ -63,5 +63,6 @@
   "xray.toggle.deactivated": "XRay deactivated",
   "xray.hud.total": "Total: %s",
   "xray.hud.more": "+%s more",
-  "xray.message.tag_edit_unsupported": "Tag entries cannot be edited here yet. Edit scan-store.json instead."
+  "xray.message.tag_edit_unsupported": "Tag entries cannot be edited here yet. Edit scan-store.json instead.",
+  "xray.hud.current_y": "Current Y: %s"
 }

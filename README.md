@@ -1,4 +1,4 @@
-# Advanced XRay (Fabric) 26.3.0.6 — HUD 计数版
+# Advanced XRay (Fabric) 26.3.0.7 — HUD 计数版
 
 [English version](README.en.md)
 
@@ -7,6 +7,11 @@
 > 许可证说明：上游仓库 `LICENSE` 为 GNU GPL v3.0，本仓库按 GPL-3.0 发布并附完整 `LICENSE`。原 jar 内 `fabric.mod.json` 曾写 `MIT`，与上游仓库许可证不一致；本仓库的 `fabric.mod.json` 已改回 `GPL-3.0`。原始版权归 ErrorMikey / AdvancedXRay 团队，本仓库的修改见下方「改动」。
 
 ## 改动
+
+### 26.3.0.7（相对 26.3.0.6）
+
+- **当前 Y 轴格数**（`HudOverlay`）：在标题下方、计数列表上方多一行「当前 Y: N」，显示玩家脚下方块的 Y 坐标（跟计数一起每 500ms 刷新），挖矿时一眼就知道自己在哪个高度。
+- 版本号 → `26.3.0.7`。
 
 ### 26.3.0.6（相对 26.3.0.5）
 
@@ -38,7 +43,7 @@
 
 ## 使用
 
-把 `advanced-xray-fabric-26.3.0.6.jar` 放进 mods 文件夹（删掉旧版，不要两个一起留），`config/xray/` 配置可保留。默认按键为 `\` 开关透视、`G` 开菜单（0.6 已按 26.3 SDL 键码修正；若仍没反应，去按键设置重绑）。
+把 `advanced-xray-fabric-26.3.0.7.jar` 放进 mods 文件夹（删掉旧版，不要两个一起留），`config/xray/` 配置可保留。默认按键为 `\` 开关透视、`G` 开菜单（0.6 已按 26.3 SDL 键码修正；若仍没反应，去按键设置重绑）。
 
 ## 目录
 

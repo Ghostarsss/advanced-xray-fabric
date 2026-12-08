@@ -1,4 +1,4 @@
-# Advanced XRay (Fabric) 26.3.0.6 — HUD Counts Edition
+# Advanced XRay (Fabric) 26.3.0.7 — HUD Counts Edition
 
 [中文版](README.md)
 
@@ -7,6 +7,11 @@ A modified build of [AdvancedXRay/xray-fabric](https://github.com/AdvancedXRay/x
 > License note: the upstream repository's `LICENSE` is GNU GPL v3.0, and this repository is released under GPL-3.0 with the full `LICENSE` included. The original jar's `fabric.mod.json` said `MIT`, which does not match the upstream repository; this repo's `fabric.mod.json` has been corrected to `GPL-3.0`. Original copyright belongs to ErrorMikey / the AdvancedXRay team; changes made here are listed under "Changes" below.
 
 ## Changes
+
+### 26.3.0.7 (vs 26.3.0.6)
+
+- **Current Y level** (`HudOverlay`): a new line above the count list shows "Current Y: N", the Y coordinate of the block at the player's feet (refreshes with the counts every 500ms), so you can see at a glance which height you are mining at.
+- Version → `26.3.0.7`.
 
 ### 26.3.0.6 (vs 26.3.0.5)
 
@@ -38,7 +43,7 @@ Two routes, pick one:
 
 ## Usage
 
-Put `advanced-xray-fabric-26.3.0.6.jar` in your mods folder (remove older versions; don't keep two copies). Your `config/xray/` settings carry over. Default keys: `\` toggles XRay, `G` opens the menu (fixed for 26.3 SDL key codes in 0.6; if they still don't respond, rebind them in the key settings).
+Put `advanced-xray-fabric-26.3.0.7.jar` in your mods folder (remove older versions; don't keep two copies). Your `config/xray/` settings carry over. Default keys: `\` toggles XRay, `G` opens the menu (fixed for 26.3 SDL key codes in 0.6; if they still don't respond, rebind them in the key settings).
 
 ## Layout
 

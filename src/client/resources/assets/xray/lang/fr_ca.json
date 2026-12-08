@@ -24,5 +24,6 @@
   "xray.config.open": "Ouvrir le menu de XRay",
   "xray.hud.total": "Total : %s",
   "xray.hud.more": "+%s de plus",
-  "xray.message.tag_edit_unsupported": "Les entrées par tag ne sont pas encore modifiables ici. Modifiez scan-store.json."
+  "xray.message.tag_edit_unsupported": "Les entrées par tag ne sont pas encore modifiables ici. Modifiez scan-store.json.",
+  "xray.hud.current_y": "Y actuel : %s"
 }

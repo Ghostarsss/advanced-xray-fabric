@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "xray",
-  "version": "26.3.0.6",
+  "version": "26.3.0.7",
   "name": "Advanced XRay (Fabric)",
   "description": "An Advanced XRay mod for Fabric with all your block finding needs baked right in!",
   "authors": [
@@ -36,6 +36,6 @@
   },
   "accessWidener": "xray.accesswidener",
   "contributors": [
-    "Ghostarsss (26.3.0.5 HUD counts, 26.3.0.6 fixes)"
+    "Ghostarsss (26.3.0.5 HUD counts, 26.3.0.6 fixes, 26.3.0.7 current-Y line)"
   ]
 }
