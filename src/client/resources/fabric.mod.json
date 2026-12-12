@@ -5,7 +5,8 @@
   "name": "Advanced XRay (Fabric)",
   "description": "An Advanced XRay mod for Fabric with all your block finding needs baked right in!",
   "authors": [
-    "ErrorMikey"
+    "ErrorMikey",
+    "Ghostar"
   ],
   "contact": {
     "homepage": "https://github.com/AdvancedXRay/xray-fabric",
@@ -36,6 +37,6 @@
   },
   "accessWidener": "xray.accesswidener",
   "contributors": [
-    "Ghostarsss (26.3.0.5 HUD counts, 26.3.0.6 fixes, 26.3.0.7 current-Y line)"
+    "Ghostar (26.3.0.5 HUD counts, 26.3.0.6 fixes, 26.3.0.7 current-Y line)"
   ]
 }

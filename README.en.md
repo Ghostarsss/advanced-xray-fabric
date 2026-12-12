@@ -4,7 +4,7 @@
 
 A modified build of [AdvancedXRay/xray-fabric](https://github.com/AdvancedXRay/xray-fabric) by ErrorMikey, for Minecraft 26.3 / Java 25 / Fabric. Client-side block wireframe ESP (no-depth-test outlines, not a texture XRay).
 
-> License note: the upstream repository's `LICENSE` is GNU GPL v3.0, and this repository is released under GPL-3.0 with the full `LICENSE` included. The original jar's `fabric.mod.json` said `MIT`, which does not match the upstream repository; this repo's `fabric.mod.json` has been corrected to `GPL-3.0`. Original copyright belongs to ErrorMikey / the AdvancedXRay team; changes made here are listed under "Changes" below.
+> License note: the upstream repository's `LICENSE` is GNU GPL v3.0, and this repository is released under GPL-3.0 with the full `LICENSE` included. The original jar's `fabric.mod.json` said `MIT`, which does not match the upstream repository; this repo's `fabric.mod.json` has been corrected to `GPL-3.0`. Original copyright belongs to ErrorMikey / the AdvancedXRay team; Ghostar is co-author of this repository (26.3.0.5 HUD counts, 26.3.0.6 fixes, 26.3.0.7 current-Y line), changes listed under "Changes" below.
 
 ## Changes
 
