@@ -14,7 +14,7 @@ public abstract class LevelMixin {
    @Inject(method = "setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z", at = @At("RETURN"))
    public void onBlockDestroy(BlockPos arg, BlockState arg2, int i, int j, CallbackInfoReturnable<Boolean> cir) {
       if ((Boolean)cir.getReturnValue()) {
-         ScanController.onBlockChange((Level)this, arg, arg2);
+         ScanController.onBlockChange((Level)(Object)this, arg, arg2);
       }
    }
 }
