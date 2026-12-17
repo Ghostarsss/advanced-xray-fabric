@@ -15,6 +15,7 @@ import com.mojang.blaze3d.pipeline.DepthTest;
 import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline.Snippet;
 import java.io.Closeable;
 import java.util.ArrayList;
 import java.util.Collections;
