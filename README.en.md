@@ -1,12 +1,19 @@
-# Advanced XRay (Fabric) 26.3.0.7 — HUD Counts Edition
+# Advanced XRay (Fabric) 26.4.0.8 — Minecraft 26.4 Port
 
 [中文版](README.md)
 
-A modified build of [AdvancedXRay/xray-fabric](https://github.com/AdvancedXRay/xray-fabric) by ErrorMikey, for Minecraft 26.3 / Java 25 / Fabric. Client-side block wireframe ESP (no-depth-test outlines, not a texture XRay).
+A modified build of [AdvancedXRay/xray-fabric](https://github.com/AdvancedXRay/xray-fabric) by ErrorMikey, for Minecraft 26.4 / Java 25 / Fabric. Client-side block wireframe ESP (no-depth-test outlines, not a texture XRay).
 
 > License note: the upstream repository's `LICENSE` is GNU GPL v3.0, and this repository is released under GPL-3.0 with the full `LICENSE` included. The original jar's `fabric.mod.json` said `MIT`, which does not match the upstream repository; this repo's `fabric.mod.json` has been corrected to `GPL-3.0`. Original copyright belongs to ErrorMikey / the AdvancedXRay team; Ghostar is co-author of this repository (26.3.0.5 HUD counts, 26.3.0.6 fixes, 26.3.0.7 current-Y line), changes listed under "Changes" below.
 
 ## Changes
+
+### 26.4.0.8 (Minecraft 26.4 port)
+
+- Updated to Minecraft 26.4, Fabric Loader 0.20.1, Fabric API 0.169.4+26.4 and Java 25.
+- Migrated to Fabric Loom 1.19.7 / Gradle 9.8.0 and updated GUI extraction, HUD registration, RenderPipeline, fluid and math APIs.
+- Restored GUI backgrounds and icon resources while preserving HUD counts, current-Y display, chunk scanning and no-depth-test wireframe rendering.
+- Added GitHub Actions builds with downloadable JAR artifacts. Releases remain manual.
 
 ### 26.3.0.7 (vs 26.3.0.6)
 
@@ -36,14 +43,19 @@ The Java sources in this repository were obtained by decompiling `advanced-xray-
 
 ## Building
 
-Two routes, pick one:
+The repository now uses a standard Fabric Loom build: JDK 25, Gradle 9.8.0, Loom 1.19.7, Loader 0.20.1 and Fabric API 0.169.4+26.4. GUI assets are restored under `src/client/resources/assets/xray/`.
 
-1. **Patch compile (how this repo's jars were actually built, verified to compile)**: compile the changed Java files with JDK 25 against the official Minecraft 26.3 client jar + libraries + the previous jar (class version 69), replace the compiled classes in the jar, and update `fabric.mod.json` and the lang files. See `docs/读懂笔记.md` and the commit messages for details.
-2. **Fabric Loom project (reference, not fully run in this environment)**: `build.gradle` / `gradle.properties` / `settings.gradle` are included (adapted from upstream for MC 26.3 / Java 25). Note: binary assets (textures under `assets/xray/textures/**`, `logo-small.jpg`) and the Gradle Wrapper jar were not uploaded with the text snapshot; restore them from the original jar or the upstream repo before a full Loom build.
+Local build (Gradle 9.8.0 must be installed):
+
+```bash
+gradle --no-daemon clean build
+```
+
+JARs are written to `build/libs/`. GitHub Actions also builds the mod and uploads JAR artifacts; this repository does not create Releases automatically.
 
 ## Usage
 
-Put `advanced-xray-fabric-26.3.0.7.jar` in your mods folder (remove older versions; don't keep two copies). Your `config/xray/` settings carry over. Default keys: `\` toggles XRay, `G` opens the menu (fixed for 26.3 SDL key codes in 0.6; if they still don't respond, rebind them in the key settings).
+Put `advanced-xray-fabric-26.4.0.8.jar` in your mods folder (remove older versions; don't keep two copies). Your `config/xray/` settings carry over. Default keys: `\` toggles XRay, `G` opens the menu (fixed for 26.3 SDL key codes in 0.6; if they still don't respond, rebind them in the key settings).
 
 ## Layout
 

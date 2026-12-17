@@ -22,7 +22,7 @@ public class XRayFabric implements ClientModInitializer {
       KeyMappingHelper.registerKeyMapping(XRay.TOGGLE_KEY);
       ClientTickEvents.END_CLIENT_TICK.register(this::clientTickEvent);
       ClientLifecycleEvents.CLIENT_STARTED.register((ClientStarted)mc -> ClientController.onSetup());
-      HudElementRegistry.addLast(HUD_ELEMENT_ID, (guiGraphics, tickCounter) -> HudOverlay.renderGameOverlayEvent(guiGraphics));
+      HudElementRegistry.addLast(HUD_ELEMENT_ID, guiGraphics -> HudOverlay.renderGameOverlayEvent(guiGraphics));
    }
 
    private void clientTickEvent(Minecraft mc) {

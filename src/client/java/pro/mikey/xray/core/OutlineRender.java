@@ -14,8 +14,8 @@ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.pipeline.RenderPipeline.Snippet;
 import java.io.Closeable;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -158,7 +158,7 @@ public class OutlineRender {
                      renderPass.setVertexBuffer(0, holder.vertexBuffer.slice());
                      renderPass.setIndexBuffer(gpuBuffer, indices.type());
                      renderPass.setUniform("DynamicTransforms", gpubufferslice[0]);
-                     renderPass.setPipeline(RenderSystem.getCompiledPipeline(NO_DEPTH_LINES_PIPELINE));
+                     renderPass.setPipeline(RenderSystem.getCompiledPipeline(NO_DEPTH_LINES_PIPELINE, renderPass.activeSubpass()));
                      renderPass.drawIndexed(holder.indexCount, 1, 0, 0, 0);
                      matrix4fStack.popMatrix();
                   }

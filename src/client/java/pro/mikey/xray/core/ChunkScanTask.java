@@ -43,7 +43,7 @@ public class ChunkScanTask implements Runnable {
                pos.set(k, m, l);
                BlockState state = this.level.getBlockState(pos);
                FluidState fluidState = state.getFluidState();
-               if ((fluidState.getType() == Fluids.LAVA || fluidState.getType() == Fluids.FLOWING_LAVA) && lavaActive) {
+               if (fluidState.getType() == Fluids.LAVA && lavaActive) {
                   renderQueue.add(new OutlineRenderTarget(k, m, l, -65536));
                } else if (!blackList.contains(state.getBlock())) {
                   for (ScanType target : targets) {

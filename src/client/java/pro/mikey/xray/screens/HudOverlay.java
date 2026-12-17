@@ -11,7 +11,7 @@ import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -104,7 +104,7 @@ public class HudOverlay {
          }
 
          // Original title (unchanged position and color).
-         graphics.blit(RenderPipelines.GUI_TEXTURED, CIRCLE, x, y, 0.0F, 0.0F, 5, 5, 5, 5, TITLE_COLOR);
+         graphics.blit(GuiPipeline.TEXTURED, CIRCLE, x, y, 0.0F, 0.0F, 5, 5, 5, 5, TITLE_COLOR);
          int width = font.width(I18n.get("xray.overlay", new Object[0]));
          graphics.text(font, I18n.get("xray.overlay", new Object[0]), x + (!renderDebug ? 10 : -width - 5), y - (!renderDebug ? 1 : 2), TITLE_COLOR);
 
