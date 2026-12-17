@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -39,12 +39,12 @@ public abstract class GuiBase extends Screen {
       return false;
    }
 
-   public void extractBackground(GuiGraphicsExtractor guiGraphics, int x, int y, float partialTicks) {
-      super.extractBackground(guiGraphics, x, y, partialTicks);
+   public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+      super.extractBackground(guiGraphics);
       int width = this.width;
       int height = this.height;
       if (this.hasSide) {
-         guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.getBackground(), width / 2 + 60, height / 2 - 90, 0.0F, 0.0F, 150, 180, 150, 180);
+         guiGraphics.blit(GuiPipeline.TEXTURED, this.getBackground(), width / 2 + 60, height / 2 - 90, 0.0F, 0.0F, 150, 180, 150, 180);
          guiGraphics.blit(
             RenderPipelines.GUI_TEXTURED,
             this.getBackground(),
@@ -86,8 +86,11 @@ public abstract class GuiBase extends Screen {
       }
    }
 
-   public void extractRenderState(GuiGraphicsExtractor guiGraphics, int x, int y, float partialTicks) {
-      super.extractRenderState(guiGraphics, x, y, partialTicks);
+   public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+      super.extractRenderState(guiGraphics);
+      int x = guiGraphics.mouseX();
+      int y = guiGraphics.mouseY();
+      float partialTicks = guiGraphics.partialTicks();
       this.renderExtra(guiGraphics, x, y, partialTicks);
 
       for (GuiEventListener button : this.children()) {
@@ -99,7 +102,7 @@ public abstract class GuiBase extends Screen {
                tooltipComponents.add(ClientTooltipComponent.create(component));
             }
 
-            guiGraphics.tooltip(this.getFontRender(), tooltipComponents, x, y, DefaultTooltipPositioner.INSTANCE, null, false);
+            guiGraphics.tooltip(this.getFontRender(), tooltipComponents, x, y, DefaultTooltipPositioner.INSTANCE, null, 0);
          }
       }
    }
