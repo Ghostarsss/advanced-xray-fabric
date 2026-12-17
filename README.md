@@ -1,12 +1,19 @@
-# Advanced XRay (Fabric) 26.3.0.7 — HUD 计数版
+# Advanced XRay (Fabric) 26.4.0.8 — Minecraft 26.4 迁移版
 
 [English version](README.en.md)
 
-基于 [AdvancedXRay/xray-fabric](https://github.com/AdvancedXRay/xray-fabric)（作者 ErrorMikey）的修改版，面向 Minecraft 26.3 / Java 25 / Fabric，纯客户端方块线框透视（无深度测试线框，非改材质）。
+基于 [AdvancedXRay/xray-fabric](https://github.com/AdvancedXRay/xray-fabric)（作者 ErrorMikey）的修改版，面向 Minecraft 26.4 / Java 25 / Fabric，纯客户端方块线框透视（无深度测试线框，非改材质）。
 
 > 许可证说明：上游仓库 `LICENSE` 为 GNU GPL v3.0，本仓库按 GPL-3.0 发布并附完整 `LICENSE`。原 jar 内 `fabric.mod.json` 曾写 `MIT`，与上游仓库许可证不一致；本仓库的 `fabric.mod.json` 已改回 `GPL-3.0`。原始版权归 ErrorMikey / AdvancedXRay 团队；Ghostar 为本仓库共同作者（26.3.0.5 HUD 计数、26.3.0.6 修复、26.3.0.7 当前 Y），修改见下方「改动」。
 
 ## 改动
+
+### 26.4.0.8（Minecraft 26.4 迁移）
+
+- 更新至 Minecraft 26.4、Fabric Loader 0.20.1、Fabric API 0.169.4+26.4、Java 25。
+- 迁移 Fabric Loom 1.19.7 / Gradle 9.8.0，更新 GUI 提取、HUD 注册、RenderPipeline、流体与数学 API。
+- 补齐 GUI 背景与图标资源，保留原有 HUD 计数、当前 Y、区块扫描与无深度测试线框功能。
+- 增加 GitHub Actions 构建与 JAR artifact 上传；Release 由维护者手动发布。
 
 ### 26.3.0.7（相对 26.3.0.6）
 
@@ -36,14 +43,19 @@
 
 ## 构建
 
-两条路线，二选一：
+当前使用标准 Fabric Loom 工程构建：JDK 25、Gradle 9.8.0、Loom 1.19.7、Loader 0.20.1、Fabric API 0.169.4+26.4。GUI 资源已补回到 `src/client/resources/assets/xray/`。
 
-1. **补丁编译（本仓库 jar 的实际做法，已验证可编译）**：用 JDK 25 把改动过的 Java 文件对着官方 Minecraft 26.3 client jar + 依赖库 + 上一版 jar 编译（class 版本 69），再把编译出的 class 替换进 jar，并更新 `fabric.mod.json` 与语言文件。细节见 `docs/读懂笔记.md` 与提交说明。
-2. **Fabric Loom 工程（参考，未在本环境完整跑通）**：仓库附 `build.gradle` / `gradle.properties` / `settings.gradle`（按上游工程改到 MC 26.3、Java 25）。注意：贴图等二进制资源（`assets/xray/textures/**`、`logo-small.jpg`）和 Gradle Wrapper jar 未随文本快照上传，完整 Loom 构建前需从原 jar 或上游仓库补回这些文件。
+本地构建（需已安装 Gradle 9.8.0）：
+
+```bash
+gradle --no-daemon clean build
+```
+
+产物位于 `build/libs/`。GitHub Actions 会自动执行构建并上传 JAR artifact；本仓库不会自动创建 Release。
 
 ## 使用
 
-把 `advanced-xray-fabric-26.3.0.7.jar` 放进 mods 文件夹（删掉旧版，不要两个一起留），`config/xray/` 配置可保留。默认按键为 `\` 开关透视、`G` 开菜单（0.6 已按 26.3 SDL 键码修正；若仍没反应，去按键设置重绑）。
+把 `advanced-xray-fabric-26.4.0.8.jar` 放进 mods 文件夹（删掉旧版，不要两个一起留），`config/xray/` 配置可保留。默认按键为 `\` 开关透视、`G` 开菜单（0.6 已按 26.3 SDL 键码修正；若仍没反应，去按键设置重绑）。
 
 ## 目录
 
