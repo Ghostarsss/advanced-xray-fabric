@@ -73,8 +73,8 @@ public class FindBlockScreen extends GuiBase {
 
    @Override
    public void renderExtra(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
-      this.search.extractRenderState(graphics, x, y, partialTicks);
-      this.blockList.extractRenderState(graphics, x, y, partialTicks);
+      this.search.extractRenderState(graphics);
+      this.blockList.extractRenderState(graphics);
    }
 
    public boolean mouseClicked(MouseButtonEvent mouseButtonEvent, boolean bl) {
@@ -132,7 +132,7 @@ public class FindBlockScreen extends GuiBase {
             return this.block;
          }
 
-         public void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
+         public void extractContent(GuiGraphicsExtractor guiGraphics, boolean hovering) {
             Font font = this.parent.minecraft.font;
             Identifier registryName = BuiltInRegistries.BLOCK.getKey(this.block);
             guiGraphics.text(font, this.block.getName().getString(), this.getContentX() + 25, this.getContentY() + 7, Color.WHITE.getRGB());
