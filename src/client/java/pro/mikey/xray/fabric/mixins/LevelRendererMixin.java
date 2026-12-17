@@ -13,8 +13,8 @@ import pro.mikey.xray.core.OutlineRender;
 
 @Mixin(LevelRenderer.class)
 public class LevelRendererMixin {
-   @Inject(method = "executeClassicTransparency", at = @At("TAIL"))
-   private void onAfterClassicTransparency(
+   @Inject(method = "executeSolid", at = @At("TAIL"))
+   private void onAfterSolidGeometry(
       ChunkSectionsToRender chunkSectionsToRender,
       @Coerce Object improvedFogTextures,
       PreparedFrame featureFrame,
