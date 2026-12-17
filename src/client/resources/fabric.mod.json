@@ -10,7 +10,7 @@
     "sources": "https://github.com/AdvancedXRay/xray-fabric"
   },
   "license": "GPL-3.0",
-  "icon": "assets/xray/logo-small.jpg",
+  "icon": "assets/xray/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": ["pro.mikey.xray.fabric.XRayFabric"]
