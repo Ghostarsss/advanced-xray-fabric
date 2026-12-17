@@ -24,6 +24,6 @@ public class SupportButton extends Button {
       return this.support;
    }
 
-   protected void extractContents(GuiGraphicsExtractor guiGraphics, int i, int j, float f) {
+   protected void extractContents(GuiGraphicsExtractor guiGraphics) {
    }
 }
