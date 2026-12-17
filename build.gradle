@@ -29,7 +29,9 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
-processResources {
+// Apply metadata expansion to both main and split client resources.
+// fabric.mod.json lives under src/client/resources in this project.
+tasks.withType(ProcessResources).configureEach {
     inputs.property "version", project.version
     inputs.property "fabricloader", project.loader_version
     inputs.property "mc_version", project.minecraft_version
