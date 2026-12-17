@@ -46,7 +46,7 @@ public abstract class GuiBase extends Screen {
       if (this.hasSide) {
          guiGraphics.blit(GuiPipeline.TEXTURED, this.getBackground(), width / 2 + 60, height / 2 - 90, 0.0F, 0.0F, 150, 180, 150, 180);
          guiGraphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             this.getBackground(),
             width / 2 - 150,
             height / 2 - 118,
@@ -64,7 +64,7 @@ public abstract class GuiBase extends Screen {
 
       if (!this.hasSide) {
          guiGraphics.blit(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             this.getBackground(),
             width / 2 - this.backgroundWidth / 2 + 1,
             height / 2 - this.backgroundHeight / 2,
