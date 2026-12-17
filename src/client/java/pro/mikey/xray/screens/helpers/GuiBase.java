@@ -90,7 +90,7 @@ public abstract class GuiBase extends Screen {
       super.extractRenderState(guiGraphics);
       int x = guiGraphics.mouseX();
       int y = guiGraphics.mouseY();
-      float partialTicks = guiGraphics.partialTicks();
+      float partialTicks = guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(false);
       this.renderExtra(guiGraphics, x, y, partialTicks);
 
       for (GuiEventListener button : this.children()) {
