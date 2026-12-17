@@ -8,4 +8,12 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'advanced-xray-fabric'
+dependencyResolutionManagement {
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
+    }
+}
