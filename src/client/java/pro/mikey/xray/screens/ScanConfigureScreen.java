@@ -4,6 +4,7 @@ import java.util.Objects;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.SpriteIconButton;
@@ -11,7 +12,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.GridLayout.RowHelper;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -174,14 +174,14 @@ public class ScanConfigureScreen extends GuiBase {
    public void renderExtra(GuiGraphicsExtractor graphics, int x, int y, float partialTicks) {
       graphics.text(this.font, this.selectBlock.getName().getString(), this.getWidth() / 2 - 100, this.getHeight() / 2 - 90, -1);
       graphics.blit(
-         RenderPipelines.GUI_TEXTURED, TRANSPARENT_BACKGROUND, this.getWidth() / 2 - 100, this.getHeight() / 2 - 45, 0.0F, 0.0F, 202, 24, 16, 16, -2130706433
+         GuiPipeline.TEXTURED, TRANSPARENT_BACKGROUND, this.getWidth() / 2 - 100, this.getHeight() / 2 - 45, 0.0F, 0.0F, 202, 24, 16, 16, -2130706433
       );
       int color = (int)(this.alphaSlider.getValue() * 255.0) << 24
          | (int)(this.redSlider.getValue() * 255.0) << 16
          | (int)(this.greenSlider.getValue() * 255.0) << 8
          | (int)(this.blueSlider.getValue() * 255.0);
       graphics.fill(this.getWidth() / 2 - 100, this.getHeight() / 2 - 45, this.getWidth() / 2 + 2 + 100, this.getHeight() / 2 - 45 + 24, color);
-      this.oreName.extractWidgetRenderState(graphics, x, y, partialTicks);
+      this.oreName.extractWidgetRenderState(graphics);
       graphics.item(this.icon, this.getWidth() / 2 + 85, this.getHeight() / 2 - 105);
    }
 
