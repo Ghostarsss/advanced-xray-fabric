@@ -14,7 +14,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -81,7 +80,7 @@ public enum ScanController {
    }
 
    public int getRadius() {
-      return Mth.clamp(XRay.config().radius.get(), 0, 5) * 3;
+      return Math.clamp(XRay.config().radius.get(), 0, 5) * 3;
    }
 
    public int getHalfRange() {
