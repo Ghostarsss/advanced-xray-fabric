@@ -8,11 +8,11 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.systems.RenderPass;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthTest;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderPipeline.Snippet;
@@ -45,7 +45,7 @@ public class OutlineRender {
       .withCull(false)
       .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR_NORMAL_LINE_WIDTH)
       .withPrimitiveTopology(PrimitiveTopology.LINES)
-      .withDepthStencilState(new DepthStencilState(DepthTest.ALWAYS_PASS, false))
+      .withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false))
       .withLocation(XRay.id("pipeline/lines_no_depth"))
       .build();
    private static final AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.LINES);
@@ -158,7 +158,7 @@ public class OutlineRender {
                      renderPass.setVertexBuffer(0, holder.vertexBuffer.slice());
                      renderPass.setIndexBuffer(gpuBuffer, indices.type());
                      renderPass.setUniform("DynamicTransforms", gpubufferslice[0]);
-                     renderPass.setPipeline(RenderSystem.getCompiledPipeline(NO_DEPTH_LINES_PIPELINE));
+                     renderPass.setPipeline(RenderSystem.getCompiledPipeline(NO_DEPTH_LINES_PIPELINE, renderPass.activeSubpass()));
                      renderPass.drawIndexed(holder.indexCount, 1, 0, 0, 0);
                      matrix4fStack.popMatrix();
                   }
